@@ -1,0 +1,19 @@
+Port 22
+
+PermitRootLogin no
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+PermitUserEnvironment no
+
+DisableForwarding yes
+PermitTunnel no
+X11Forwarding no
+
+MaxAuthTries 3
+MaxStartups 3:30:10
+LoginGraceTime 20
+
+StrictModes yes
+LogLevel VERBOSE
+
+Subsystem sftp internal-sftp

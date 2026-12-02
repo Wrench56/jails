@@ -1,0 +1,23 @@
+OPTION start
+OPTION mount_devfs
+OPTION resolv_conf
+
+OPTION device=include \$devfsrules_hide_all
+OPTION device=include \$devfsrules_unhide_basic
+OPTION device=include \$devfsrules_unhide_login
+OPTION device=path 'tun*' unhide
+
+ARG username=remote
+
+PKG tailscale
+
+CMD pw useradd -n "${username}" -m -s /bin/sh
+
+SYSRC tailscaled_enable=YES
+SYSRC sshd_enable=YES
+
+COPY files/etc/ssh/sshd_config etc/ssh/sshd_config
+CMD chown root:wheel /etc/ssh/sshd_config && chmod 0644 /etc/ssh/sshd_config
+
+SERVICE tailscaled start
+SERVICE sshd start

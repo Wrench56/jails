@@ -1,0 +1,16 @@
+# If you are reusing the hardened tailscale jail,
+# make sure you INCLUDE firewall.makejail last so
+# that previous network-reliant operations can finish.
+
+OPTION virtualnet=:<name> default
+OPTION nat
+
+CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/pf.sh
+
+STAGE create
+
+CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/pf.sh
+
+STAGE custom:pf-reload
+
+CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/pf.sh

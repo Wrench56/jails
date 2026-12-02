@@ -4,6 +4,10 @@ JAIL?=
 NAME?=${JAIL}
 ARGS?=
 
+# Makejail hooks reference the repo through this fixed path, so they work
+# from any working directory (rc.d starts jails from /).
+REPO_LINK=/usr/local/appjail/repo
+
 LIFECYCLE=start stop restart status shell
 TARGETS=deploy ${LIFECYCLE} list
 
@@ -41,8 +45,12 @@ help:
 	done
 	@echo
 
-deploy:
+deploy: ${REPO_LINK}
 	cd ${JAILSDIR:Q}/${JAIL:Q} && ${APPJAIL} makejail -j ${NAME:Q} ${ARGS}
+
+# Only made when missing.
+${REPO_LINK}:
+	ln -sfn ${.CURDIR:Q} ${.TARGET:Q}
 
 start stop restart status:
 	${APPJAIL} ${.TARGET:Q} ${NAME:Q}
