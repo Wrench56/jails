@@ -1,0 +1,17 @@
+# Ignore playground/ directory
+playground/
+
+# Ignore commitlint executable
+tools/commitlint*
+
+# Don't leak secrets
+.env
+.env.*
+!.env.example
+
+secrets/
+state/
+*.key
+*.pem
+*.local.conf
+ssh_host_*
