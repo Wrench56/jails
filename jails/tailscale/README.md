@@ -14,14 +14,15 @@ anchor "jails/*"
 
 ## Deploy
 
+Put your SSH public keys in `keys/` as `*.pub` files (Git does not track them), then:
+
 ```sh
 make deploy JAIL=tailscale [NAME=<name>] [ARGS="-- --username <user>"]
 ```
 
 The jail name must be 12 characters or less. The default user is `remote`.
 
-Then log in to Tailscale and add your SSH key to
-`/home/<user>/.ssh/authorized_keys`:
+Then log in to Tailscale:
 
 ```sh
 make shell JAIL=tailscale
@@ -48,3 +49,5 @@ INCLUDE ../tailscale/base.makejail
 
 INCLUDE ../tailscale/firewall.makejail
 ```
+
+The jail gets the keys from `tailscale/keys/` plus its own `keys/`.

@@ -1,7 +1,10 @@
+Include /etc/ssh/sshd_config.d/*.conf
+
 Port 22
 
 PermitRootLogin no
 PubkeyAuthentication yes
+AuthenticationMethods publickey
 PermitEmptyPasswords no
 PermitUserEnvironment no
 

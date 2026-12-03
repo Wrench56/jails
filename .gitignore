@@ -15,3 +15,7 @@ state/
 *.pem
 *.local.conf
 ssh_host_*
+
+# SSH public keys
+jails/*/keys/*
+!jails/*/keys/.gitkeep
