@@ -51,3 +51,5 @@ INCLUDE ../tailscale/firewall.makejail
 ```
 
 The jail gets the keys from `tailscale/keys/` plus its own `keys/`.
+
+To leave out Tailscale, pass `ARGS="-- --tailscale no"`.
