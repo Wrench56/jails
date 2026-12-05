@@ -21,6 +21,7 @@ rules:
     options:
       - commitlint
       - tailscale
+      - meeseeks
   subject-empty:
     level: error
   type:
