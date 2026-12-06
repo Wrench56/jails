@@ -5,6 +5,11 @@
 OPTION virtualnet=:<name> default
 OPTION nat
 
+# AppJail.setup only lets jails in the <allow-dns> table reach its DNS server.
+# The security-group hooks add the jail there on start.
+OPTION label=security-group:1
+OPTION label=security-group.tables.allow-dns:allow-dns
+
 CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/pf.sh
 
 STAGE create
