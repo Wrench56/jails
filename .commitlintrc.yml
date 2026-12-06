@@ -22,6 +22,7 @@ rules:
       - commitlint
       - tailscale
       - meeseeks
+      - podman
   subject-empty:
     level: error
   type:
