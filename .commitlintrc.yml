@@ -20,6 +20,7 @@ rules:
     optional: true
     options:
       - commitlint
+      - common
       - tailscale
       - meeseeks
       - podman
