@@ -42,13 +42,17 @@ pfctl -a jails/tailscale -sr         # show loaded rules
 
 If you are reusing the hardened tailscale jail, make sure you `INCLUDE firewall.makejail` last so that previous network-reliant operations can finish.
 
-```
+```text
+INCLUDE ../common/base.makejail
 INCLUDE ../tailscale/base.makejail
 
 # your stuff
 
 INCLUDE ../tailscale/firewall.makejail
 ```
+
+The jail options and network come from `../common/base.makejail`, see the
+[layout rules](../../README.md#layout).
 
 The jail gets the keys from `tailscale/keys/` plus its own `keys/`.
 

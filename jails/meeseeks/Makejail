@@ -1,5 +1,6 @@
 RAW username=meeseeksagent
 
+INCLUDE ../common/base.makejail
 INCLUDE ../tailscale/base.makejail
 
 ARG meeseeks_ref=main

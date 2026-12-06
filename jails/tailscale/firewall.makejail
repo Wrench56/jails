@@ -1,14 +1,8 @@
 # If you are reusing the hardened tailscale jail,
 # make sure you INCLUDE firewall.makejail last so
 # that previous network-reliant operations can finish.
-
-OPTION virtualnet=:<name> default
-OPTION nat
-
-# AppJail.setup only lets jails in the <allow-dns> table reach its DNS server.
-# The security-group hooks add the jail there on start.
-OPTION label=security-group:1
-OPTION label=security-group.tables.allow-dns:allow-dns
+#
+# The network itself comes from ../common/base.makejail.
 
 CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/pf.sh
 

@@ -1,11 +1,3 @@
-OPTION start
-OPTION mount_devfs
-OPTION resolv_conf
-
-OPTION device=include \$devfsrules_hide_all
-OPTION device=include \$devfsrules_unhide_basic
-OPTION device=include \$devfsrules_unhide_login
-
 ARG username=remote
 ARG tailscale=yes
 
