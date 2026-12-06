@@ -1,0 +1,20 @@
+# What every jail here needs:
+#  - basic jail options
+#  - minimal /dev and a
+#  - virtual network with NAT
+
+OPTION start
+OPTION mount_devfs
+OPTION resolv_conf
+
+OPTION device=include \$devfsrules_hide_all
+OPTION device=include \$devfsrules_unhide_basic
+OPTION device=include \$devfsrules_unhide_login
+
+OPTION virtualnet=:<name> default
+OPTION nat
+
+# AppJail.setup only lets jails in the <allow-dns> table reach its DNS server.
+# The security-group hooks add the jail there on start.
+OPTION label=security-group:1
+OPTION label=security-group.tables.allow-dns:allow-dns
