@@ -5,61 +5,17 @@ INCLUDE ../tailscale/base.makejail
 
 ARG meeseeks_ref=main
 
-# Podman's containers are jails nested in this one
-SET children.max=64
-SET enforce_statfs=1
-SET allow.mount
-SET allow.mount.devfs
-SET allow.mount.nullfs
-SET allow.mount.fdescfs
-SET allow.raw_sockets
-SET allow.chflags
-SET mount.fdescfs
-
-# Before RESTART, so sshd comes back up with it!
+# Before the RESTART in podman's base.makejail, so sshd comes back up with it!
 CMD mkdir -p /etc/ssh/sshd_config.d
 COPY files/etc/ssh/sshd_config.d/meeseeks.conf etc/ssh/sshd_config.d/meeseeks.conf
 CMD chown root:wheel /etc/ssh/sshd_config.d/meeseeks.conf && chmod 0644 /etc/ssh/sshd_config.d/meeseeks.conf
 
-RESTART
+INCLUDE ../podman/base.makejail
 
 # Ref: https://github.com/Wrench56/meeseeks#setup
 CMD pw groupadd meeseeks -M "${username}"
 
-PKG podman-suite pkgconf curl yyjson libssh perl5
-
-# Awful hack:
-#
-# Podman's containers are jails nested inside this jail. Podman mounts each
-# container's /dev with devfs ruleset 4 (which is unfortunately hardcoded).
-# Inside a jail, though, the kernel only allows devfs mounts with
-# the jail's own ruleset, and appjail gives this jail a fresh one
-# (numbered from 1000 up). So without this, every container and every
-# build step fails with "Operation not permitted".
-#
-# ruleset=0 means "no ruleset", which inside a jail makes the kernel apply
-# the jail's own ruleset, so containers still only see this jail's devices.
-# Ref: https://man.freebsd.org/cgi/man.cgi?devfs(8)
-#
-# The below lines patch the binary itself (bleh) by searching for the
-# "ruleset" string and replacing the number from 4 to 0.
-#
-# Remove once Podman is built from source with the ruleset, devfs_ruleset and
-# enforce_statfs patch.
-#
-# FYI (whoever is reading this), others are also having similar issues:
-# - https://github.com/podman-container-tools/podman/issues/30031
-# - https://community.freecore.org/t/podman-doesnt-work-in-an-iocage-jail-freecore-15-0/107/4
-#
-# If others won't, I will push a patch for my particular usecase, as this is
-# a pretty big blocker of using Podman nicely...
-CMD perl -0777 -pi -e 's/ruleset=4/ruleset=0/g' /usr/local/bin/podman
-CMD pkg lock -y podman
-
-CMD mkdir -p /usr/local/etc/containers
-
-SYSRC podman_service_enable=YES
-SERVICE podman_service start
+PKG pkgconf curl yyjson libssh
 
 CMD mkdir -p /usr/local/src/meeseeks
 CMD fetch -o - "https://github.com/Wrench56/meeseeks/archive/${meeseeks_ref}.tar.gz" | tar -xf - -C /usr/local/src/meeseeks --strip-components 1

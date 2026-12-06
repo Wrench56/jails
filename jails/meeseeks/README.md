@@ -2,13 +2,13 @@
 
 A host jail for [Meeseeks](https://github.com/Wrench56/meeseeks) with Tailscale integration.
 
-The jail runs `sshd`, Podman and `meeseeksd`. Podman's containers are jails nested in this one, sharing its network, so they stay behind the tailscale jail's firewall.
+The jail runs `sshd`, Podman and `meeseeksd`. Podman comes from the [podman jail](../podman/README.md).
 
 ## Requirements
 
 On the host:
 
-- pf with the anchors from the [tailscale jail](../tailscale/README.md).
+- Everything the [podman jail](../podman/README.md#requirements) needs, with `meeseeks` as the jail in its cron job.
 
 ## Deploy
 
