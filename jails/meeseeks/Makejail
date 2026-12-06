@@ -14,15 +14,16 @@ SET allow.mount.fdescfs
 SET allow.raw_sockets
 SET allow.chflags
 SET mount.fdescfs
+
+# Before RESTART, so sshd comes back up with it!
+CMD mkdir -p /etc/ssh/sshd_config.d
+COPY files/etc/ssh/sshd_config.d/meeseeks.conf etc/ssh/sshd_config.d/meeseeks.conf
+CMD chown root:wheel /etc/ssh/sshd_config.d/meeseeks.conf && chmod 0644 /etc/ssh/sshd_config.d/meeseeks.conf
+
 RESTART
 
 # Ref: https://github.com/Wrench56/meeseeks#setup
 CMD pw groupadd meeseeks -M "${username}"
-
-CMD mkdir -p /etc/ssh/sshd_config.d
-COPY files/etc/ssh/sshd_config.d/meeseeks.conf etc/ssh/sshd_config.d/meeseeks.conf
-CMD chown root:wheel /etc/ssh/sshd_config.d/meeseeks.conf && chmod 0644 /etc/ssh/sshd_config.d/meeseeks.conf
-SERVICE sshd restart
 
 PKG podman-suite pkgconf curl yyjson libssh perl5
 
