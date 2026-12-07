@@ -53,4 +53,9 @@ SERVICE podman_service start
 
 STAGE custom:umount-leaked
 CMD --local /usr/local/appjail/repo/jails/podman/hooks/umount-leaked.sh
+
+STAGE stop
+CMD podman stop -a -t 10 >/dev/null 2>&1 || true
+CMD --local /usr/local/appjail/repo/jails/podman/hooks/umount-leaked.sh all
+
 STAGE build
