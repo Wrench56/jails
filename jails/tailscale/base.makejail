@@ -17,6 +17,7 @@ SERVICE sshd start
 RAW if [ "${tailscale}" = yes ]; then
 DEVICE path 'tun*' unhide
 PKG tailscale
+CMD --local /usr/local/appjail/repo/jails/tailscale/hooks/state.sh
 SYSRC tailscaled_enable=YES
 SERVICE tailscaled start
 RAW fi
